@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="백송 김용조">
+  <circle cx="32" cy="32" r="31" fill="#2e4a3e"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#fbf6e8" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M32 15 L17 34 h8 L13 46 h38 L39 34 h8 Z" fill="#fbf6e8"/>
+  <rect x="29.6" y="44" width="4.8" height="8" rx="1.4" fill="#fbf6e8"/>
+</svg>
