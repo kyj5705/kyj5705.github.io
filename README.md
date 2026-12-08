@@ -2,27 +2,28 @@
 
 https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 홈페이지입니다. 정적 HTML/CSS/JS만 쓰며 빌드 과정이 없습니다.
 
-## 구성 (기업형 6개 화면 · 해시 라우팅)
+## 구성 (상단 5개 대메뉴 + 서브 메뉴 · 해시 라우팅)
 
-| 주소 | 화면 | 내용 |
+상단 GNB는 **소개 · 사업 소개 · 도서와 웹앱 · 미디어 · 문의하기** 5개입니다. 데스크톱에서는 대메뉴를 클릭(또는 마우스를 올리면) 서브 메뉴 패널이 열리고, 모바일 햄버거 메뉴에서는 대메뉴를 누르면 아코디언으로 펼쳐집니다.
+
+| 대메뉴 | 서브 메뉴(주소) | 대표 화면 |
 |---|---|---|
-| `#/home` | 홈 | 히어로(슬로건·CTA), 4대 사업 카드, 지표 바, 주력 프로젝트, 상담 배너 |
-| `#/about` | 기업소개 | 대표 소개, 비전, 1979→2026 타임라인, AI 스튜디오·강의 역량 |
-| `#/business` | 사업안내 | ① 프랜차이즈 쇼츠(상품 B) ② 교육·출판(브릿지 에듀·세라북스) ③ 1인 1계정 학습 웹앱 |
-| `#/books` | 도서·웹앱 | 전자책 12권(필터), 브릿지 에듀 3종, 독자 웹앱 8종 |
-| `#/media` | 미디어 | 유튜브 3채널, Dalkongi 음원, 권역별 재생목록 |
-| `#/contact` | 문의 | 문의 폼(Firestore), 연락처, 디지털 명함·QR |
+| 소개 | 대표 소개·비전 `#/about` · 45년 연혁 `#/about/timeline` · AI 스튜디오·강의 `#/about/studio` | `#/about` |
+| 사업 소개 | 프랜차이즈 쇼츠 제작 `#/business/shorts` · 출판·브릿지 에듀 `#/business/edu` · 1인 1계정 웹앱 시스템 `#/business/webapp` | `#/business` |
+| 도서와 웹앱 | 세라북스 전자책 `#/books/ebooks` · 브릿지 에듀 교재 `#/books/edu` · 독자 학습 웹앱 8종 `#/books/apps` | `#/books` |
+| 미디어 | 유튜브 3채널 `#/media/youtube` · Dalkongi 음원 `#/media/music` · 섬노래 큐레이션 `#/media/curation` | `#/media` |
+| 문의하기 | 강연·쇼츠·출판 문의 `#/contact/form` · 디지털 명함·QR `#/contact/card` | `#/contact` |
 
-- 하위 주소로 화면 안 위치까지 이동합니다: `#/books/apps`, `#/business/shorts`, `#/contact/card` …
-- 예전 앵커(`#books`, `#apps`, `#music`, `#shorts`, `#studio`, `#card`, `#about`, `#contact`)는 같은 화면으로 자동 연결됩니다.
+- 홈(`#/home`)은 히어로(슬로건·CTA 2개·白松 인장) → 5대 메뉴 바로가기 카드 → 4대 지표 바뿐인 짧은 화면입니다(푸터 포함 1.5화면 이내).
+- 예전 주소는 새 주소로 자동 연결됩니다: `#/business/apps`→`#/business/webapp`, `#/about/capability`→`#/about/studio`, `#/media/channels`→`#/media/youtube`, `#/media/playlist`→`#/media/curation`. 예전 앵커(`#books`, `#apps`, `#music`, `#shorts`, `#studio`, `#card`, `#about`, `#contact`)도 그대로 동작합니다.
 
 ## 파일
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` | 6개 화면(뷰) 전체 |
+| `index.html` | 5개 대메뉴와 6개 화면(뷰) 전체 |
 | `assets/css/style.css` | 디자인 시스템(밝은/어두운 테마, 반응형) |
-| `assets/js/app.js` | 해시 라우팅, 테마, 모바일 메뉴, 카탈로그 필터, 문의 폼 전송 |
+| `assets/js/app.js` | 해시 라우팅, GNB 드롭다운·모바일 아코디언, 테마, 카탈로그 필터, 문의 폼 전송 |
 | `assets/covers/*.jpg` | 유페이퍼 전자책 표지 12종(600×856) |
 | `assets/qr-site.png` | 이 사이트 주소 QR(528×528) |
 | `assets/og.png` | 공유 미리보기 이미지(1200×630) |

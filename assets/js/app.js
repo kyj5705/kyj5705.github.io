@@ -1,5 +1,6 @@
 /* 백송 김용조 공식 홈페이지 — 동작 스크립트
-   1) 테마 전환  2) 모바일 메뉴  3) 해시 라우팅(뷰 전환)  4) 카탈로그 필터  5) 문의 폼 */
+   1) 테마 전환  2) GNB 드롭다운·모바일 아코디언  3) 해시 라우팅(뷰 전환)
+   4) 카탈로그 필터  5) 문의 폼 */
 (function () {
   'use strict';
 
@@ -34,49 +35,147 @@
     });
   }
 
-  /* ── 모바일 메뉴 ──────────────────────────────────── */
+  /* ── GNB: 데스크톱 드롭다운 · 모바일 아코디언 ─────── */
   var menuBtn = document.querySelector('[data-menu-toggle]');
   var nav = document.getElementById('primary-nav');
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('[data-nav-item]'));
+  var isDesktop = function () { return window.matchMedia('(min-width: 1001px)').matches; };
+
+  function closeDropdowns(except) {
+    navItems.forEach(function (item) {
+      if (item === except) return;
+      item.classList.remove('is-open');
+      var l = item.querySelector('.nav-link');
+      if (l) l.setAttribute('aria-expanded', 'false');
+    });
+  }
   function closeMenu() {
     if (!nav) return;
     nav.classList.remove('open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    closeDropdowns(null);
   }
+
+  navItems.forEach(function (item) {
+    var link = item.querySelector('.nav-link');
+    var drop = item.querySelector('.dropdown');
+    if (!link || !drop) return;
+
+    link.addEventListener('click', function (e) {
+      var open = item.classList.contains('is-open');
+      if (isDesktop()) {
+        /* 큰 화면: 첫 클릭은 서브 메뉴 패널 열기, 열린 상태에서 다시 누르면 해당 화면으로 */
+        if (!open) {
+          e.preventDefault();
+          closeDropdowns(item);
+          item.classList.add('is-open');
+          link.setAttribute('aria-expanded', 'true');
+        }
+      } else {
+        /* 작은 화면: 아코디언 */
+        e.preventDefault();
+        if (open) {
+          item.classList.remove('is-open');
+          link.setAttribute('aria-expanded', 'false');
+        } else {
+          closeDropdowns(item);
+          item.classList.add('is-open');
+          link.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    /* 키보드: ↓ 또는 Enter 로 패널 열고 첫 항목으로 */
+    link.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        closeDropdowns(item);
+        item.classList.add('is-open');
+        link.setAttribute('aria-expanded', 'true');
+        var first = drop.querySelector('.dd-item');
+        if (first) first.focus();
+      }
+    });
+  });
+
   if (menuBtn && nav) {
     menuBtn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) closeDropdowns(null);
     });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!nav || !nav.contains(e.target)) closeDropdowns(null);
+  });
+
+  /* 서브 메뉴로 이동하면 곧바로 패널을 닫는다(마우스가 남아 있어도) */
+  if (nav) {
     nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') closeMenu();
+      if (e.target.closest('.dd-item')) {
+        nav.classList.add('hover-off');
+        closeDropdowns(null);
+      } else if (e.target.closest('.nav-link')) {
+        nav.classList.remove('hover-off');
+      }
+    });
+    nav.addEventListener('mouseleave', function () {
+      nav.classList.remove('hover-off');
     });
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'Escape') { closeDropdowns(null); closeMenu(); }
+  });
+  window.addEventListener('resize', function () {
+    if (isDesktop()) { closeMenu(); }
   });
 
   /* ── 해시 라우팅 ──────────────────────────────────── */
   var VIEWS = ['home', 'about', 'business', 'books', 'media', 'contact'];
   var TITLES = {
     home: '백송 김용조 — 출판 · 교육 · 미디어 | SERA Books · Bridge Edu',
-    about: '기업소개 — 백송 김용조',
-    business: '사업안내 — 백송 김용조',
-    books: '도서·웹앱 — 백송 김용조',
+    about: '소개 — 백송 김용조',
+    'about/timeline': '45년 연혁 — 백송 김용조',
+    'about/studio': 'AI 스튜디오·강의 — 백송 김용조',
+    business: '사업 소개 — 백송 김용조',
+    'business/shorts': '프랜차이즈 쇼츠 제작 — 백송 김용조',
+    'business/edu': '출판·브릿지 에듀 — 백송 김용조',
+    'business/webapp': '1인 1계정 웹앱 시스템 — 백송 김용조',
+    books: '도서와 웹앱 — 백송 김용조',
+    'books/ebooks': '세라북스 전자책 — 백송 김용조',
+    'books/edu': '브릿지 에듀 교재 — 백송 김용조',
+    'books/apps': '독자 학습 웹앱 8종 — 백송 김용조',
     media: '미디어 — 백송 김용조',
-    contact: '문의 — 백송 김용조'
+    'media/youtube': '유튜브 3채널 — 백송 김용조',
+    'media/music': 'Dalkongi 음원 — 백송 김용조',
+    'media/curation': '섬노래 큐레이션 — 백송 김용조',
+    contact: '문의하기 — 백송 김용조',
+    'contact/form': '강연·쇼츠·출판 문의 — 백송 김용조',
+    'contact/card': '디지털 명함·QR — 백송 김용조'
   };
   /* 하위 경로 → 화면 안의 위치 */
   var SUBS = {
-    about: { capability: 'capability', vision: 'vision', profile: 'profile' },
-    business: { shorts: 'biz-shorts', edu: 'biz-edu', apps: 'biz-apps' },
+    about: { profile: 'profile', timeline: 'about-timeline', studio: 'about-studio', capability: 'about-studio' },
+    business: { shorts: 'biz-shorts', edu: 'biz-edu', webapp: 'biz-apps', apps: 'biz-apps' },
     books: { ebooks: 'books-ebooks', edu: 'books-edu', apps: 'books-apps' },
-    media: { channels: 'media-channels', music: 'media-music', playlist: 'media-playlist' },
-    contact: { card: 'card' }
+    media: { youtube: 'media-channels', music: 'media-music', curation: 'media-playlist', channels: 'media-channels', playlist: 'media-playlist' },
+    contact: { form: 'contact-form', card: 'card' }
   };
-  /* 예전 앵커(#about, #books …)도 같은 자리로 보낸다 */
+  /* 예전 주소·앵커도 새 주소로 연결한다 */
+  var CANON = {
+    about: { capability: 'studio' },
+    business: { apps: 'webapp' },
+    media: { channels: 'youtube', playlist: 'curation' }
+  };
   var ALIAS = {
-    top: 'home', main: 'home', home: 'home', about: 'about', music: 'media', shorts: 'business/shorts',
-    books: 'books', apps: 'books/apps', studio: 'about/capability', card: 'contact/card', contact: 'contact'
+    top: 'home', main: 'home', home: 'home',
+    about: 'about', timeline: 'about/timeline', studio: 'about/studio', capability: 'about/studio',
+    business: 'business', shorts: 'business/shorts', webapp: 'business/webapp',
+    books: 'books', ebooks: 'books/ebooks', edu: 'books/edu', apps: 'books/apps',
+    media: 'media', music: 'media/music', youtube: 'media/youtube',
+    channels: 'media/youtube', playlist: 'media/curation', curation: 'media/curation',
+    contact: 'contact', card: 'contact/card', form: 'contact/form'
   };
 
   var viewEls = {};
@@ -88,7 +187,7 @@
 
   function parseHash() {
     var raw = (location.hash || '').replace(/^#/, '');
-    if (!raw || raw === '/' ) return { view: 'home', sub: null };
+    if (!raw || raw === '/') return { view: 'home', sub: null };
     if (raw.charAt(0) !== '/') {
       var alias = ALIAS[raw];
       if (!alias) return { view: 'home', sub: null };
@@ -107,12 +206,25 @@
       viewEls[key].classList.toggle('is-active', key === r.view);
     });
 
+    /* 대메뉴 현재 표시 */
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
-      if (a.getAttribute('data-nav') === r.view) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('data-nav') === r.view) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
 
-    document.title = TITLES[r.view] || TITLES.home;
+    /* 서브 메뉴 현재 표시 (예전 이름은 새 이름으로 맞춘다) */
+    var canonSub = r.sub || '';
+    var map = CANON[r.view] || {};
+    if (map[canonSub]) canonSub = map[canonSub];
+    Array.prototype.forEach.call(document.querySelectorAll('.dd-item'), function (a) {
+      var item = a.parentNode ? a.closest('[data-nav-item]') : null;
+      var link = item ? item.querySelector('.nav-link') : null;
+      var owner = link ? link.getAttribute('data-nav') : null;
+      if (owner === r.view && a.getAttribute('data-sub') === canonSub) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+
+    document.title = TITLES[r.view + (r.sub ? '/' + r.sub : '')] || TITLES[r.view] || TITLES.home;
     closeMenu();
 
     var target = r.sub && SUBS[r.view] ? SUBS[r.view][r.sub] : null;
@@ -124,9 +236,10 @@
       lastPresetKind = null;
     }
 
+    /* CSS의 scroll-behavior:smooth를 거슬러 즉시 이동한다(화면 전환은 바로 보이게) */
     var doScroll = function () {
-      if (el) el.scrollIntoView({ block: 'start', behavior: first ? 'auto' : 'smooth' });
-      else window.scrollTo({ top: 0, behavior: first ? 'auto' : 'auto' });
+      if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
     };
     window.requestAnimationFrame(doScroll);
 
