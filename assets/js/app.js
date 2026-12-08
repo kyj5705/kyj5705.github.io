@@ -190,11 +190,11 @@
     if (!raw || raw === '/') return { view: 'home', sub: null };
     if (raw.charAt(0) !== '/') {
       var alias = ALIAS[raw];
-      if (!alias) return { view: 'home', sub: null };
-      raw = alias;
-    } else {
-      raw = raw.replace(/^\//, '');
+      if (alias) raw = alias;
+      /* 예전 주소(#business/apps 처럼 슬래시 없이 온 경우)도 경로로 받아 준다 */
+      else if (raw.indexOf('/') === -1) return { view: 'home', sub: null };
     }
+    raw = raw.replace(/^\//, '');
     var parts = raw.split('/').filter(Boolean);
     var view = VIEWS.indexOf(parts[0]) > -1 ? parts[0] : 'home';
     return { view: view, sub: parts[1] || null };
