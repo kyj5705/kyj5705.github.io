@@ -1,9 +1,12 @@
-/* 백송 김용조 공식 포털 — 동작 스크립트 */
+/* 백송 김용조 공식 홈페이지 — 동작 스크립트
+   1) 테마 전환  2) 모바일 메뉴  3) 해시 라우팅(뷰 전환)  4) 카탈로그 필터  5) 문의 폼 */
 (function () {
   'use strict';
 
-  /* ── 테마 ─────────────────────────────────────────── */
   var root = document.documentElement;
+  root.classList.remove('no-js');
+
+  /* ── 테마 ─────────────────────────────────────────── */
   var STORE = 'kyj.theme';
   try {
     var saved = localStorage.getItem(STORE);
@@ -34,33 +37,150 @@
   /* ── 모바일 메뉴 ──────────────────────────────────── */
   var menuBtn = document.querySelector('[data-menu-toggle]');
   var nav = document.getElementById('primary-nav');
+  function closeMenu() {
+    if (!nav) return;
+    nav.classList.remove('open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  }
   if (menuBtn && nav) {
     menuBtn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      }
+      if (e.target.tagName === 'A') closeMenu();
     });
   }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
 
-  /* ── 관심 분야 필터 ───────────────────────────────── */
-  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
-  var filterables = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
+  /* ── 해시 라우팅 ──────────────────────────────────── */
+  var VIEWS = ['home', 'about', 'business', 'books', 'media', 'contact'];
+  var TITLES = {
+    home: '백송 김용조 — 출판 · 교육 · 미디어 | SERA Books · Bridge Edu',
+    about: '기업소개 — 백송 김용조',
+    business: '사업안내 — 백송 김용조',
+    books: '도서·웹앱 — 백송 김용조',
+    media: '미디어 — 백송 김용조',
+    contact: '문의 — 백송 김용조'
+  };
+  /* 하위 경로 → 화면 안의 위치 */
+  var SUBS = {
+    about: { capability: 'capability', vision: 'vision', profile: 'profile' },
+    business: { shorts: 'biz-shorts', edu: 'biz-edu', apps: 'biz-apps' },
+    books: { ebooks: 'books-ebooks', edu: 'books-edu', apps: 'books-apps' },
+    media: { channels: 'media-channels', music: 'media-music', playlist: 'media-playlist' },
+    contact: { card: 'card' }
+  };
+  /* 예전 앵커(#about, #books …)도 같은 자리로 보낸다 */
+  var ALIAS = {
+    top: 'home', main: 'home', home: 'home', about: 'about', music: 'media', shorts: 'business/shorts',
+    books: 'books', apps: 'books/apps', studio: 'about/capability', card: 'contact/card', contact: 'contact'
+  };
+
+  var viewEls = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (el) {
+    viewEls[el.getAttribute('data-view')] = el;
+  });
+
+  var lastPresetKind = null;
+
+  function parseHash() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw === '/' ) return { view: 'home', sub: null };
+    if (raw.charAt(0) !== '/') {
+      var alias = ALIAS[raw];
+      if (!alias) return { view: 'home', sub: null };
+      raw = alias;
+    } else {
+      raw = raw.replace(/^\//, '');
+    }
+    var parts = raw.split('/').filter(Boolean);
+    var view = VIEWS.indexOf(parts[0]) > -1 ? parts[0] : 'home';
+    return { view: view, sub: parts[1] || null };
+  }
+
+  function route(first) {
+    var r = parseHash();
+    Object.keys(viewEls).forEach(function (key) {
+      viewEls[key].classList.toggle('is-active', key === r.view);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === r.view) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+
+    document.title = TITLES[r.view] || TITLES.home;
+    closeMenu();
+
+    var target = r.sub && SUBS[r.view] ? SUBS[r.view][r.sub] : null;
+    var el = target ? document.getElementById(target) : null;
+
+    /* 사전 선택: 쇼츠 상담 버튼에서 넘어온 경우 */
+    if (r.view === 'contact' && lastPresetKind) {
+      applyPresetKind(lastPresetKind);
+      lastPresetKind = null;
+    }
+
+    var doScroll = function () {
+      if (el) el.scrollIntoView({ block: 'start', behavior: first ? 'auto' : 'smooth' });
+      else window.scrollTo({ top: 0, behavior: first ? 'auto' : 'auto' });
+    };
+    window.requestAnimationFrame(doScroll);
+
+    var v = viewEls[r.view];
+    if (v && !first) {
+      v.focus({ preventScroll: true });
+    }
+  }
+
+  window.addEventListener('hashchange', function () { route(false); });
+  route(true);
+
+  /* 사업안내의 '쇼츠 상담 신청' → 문의 화면에서 분류를 미리 고른다 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preset-kind]'), function (el) {
+    el.addEventListener('click', function () {
+      var k = el.getAttribute('data-preset-kind');
+      if (document.getElementById('v-contact').classList.contains('is-active')) applyPresetKind(k);
+      else lastPresetKind = k;
+    });
+  });
+
+  function applyPresetKind(k) {
+    var sel = document.getElementById('f-kind');
+    if (sel) {
+      sel.value = k;
+      var status = document.getElementById('form-status');
+      if (status) {
+        status.className = 'form-status show ok';
+        status.textContent = '문의 분류가 ‘' + k + '’로 선택되어 있습니다.';
+      }
+    }
+  }
+
+  /* ── 관심 분야 필터 (전자책·웹앱) ──────────────────── */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn[data-filter]'));
+  var filterables = Array.prototype.slice.call(
+    document.querySelectorAll('#ebook-grid [data-cat], .app-grid [data-cat]')
+  );
+  var emptyNote = document.getElementById('empty-note');
+  var ebookGrid = document.getElementById('ebook-grid');
+
   if (filterBtns.length && filterables.length) {
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var cat = btn.getAttribute('data-filter');
-        filterBtns.forEach(function (b) {
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
+        filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        var shownBooks = 0;
         filterables.forEach(function (item) {
           var match = cat === 'all' || item.getAttribute('data-cat').split(' ').indexOf(cat) > -1;
           item.classList.toggle('hidden', !match);
+          if (match && ebookGrid && ebookGrid.contains(item)) shownBooks++;
         });
+        if (emptyNote) emptyNote.classList.toggle('hidden', !(cat !== 'all' && shownBooks === 0));
+        if (ebookGrid) ebookGrid.classList.toggle('hidden', cat !== 'all' && shownBooks === 0);
       });
     });
   }
@@ -68,14 +188,6 @@
   /* ── 문의 폼 → Firestore ──────────────────────────── */
   var form = document.getElementById('inquiry-form');
   if (!form) return;
-
-  /* 쇼츠 상담 버튼: 분류를 미리 골라 둔다 */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-preset-kind]'), function (el) {
-    el.addEventListener('click', function () {
-      var k = el.getAttribute('data-preset-kind');
-      if (form.kind) form.kind.value = k;
-    });
-  });
 
   var FS_URL = 'https://firestore.googleapis.com/v1/projects/sera-idioms-app/databases/(default)/documents/inquiries?key=AIzaSyBpBW6HZpHmAAFEuzWQ7WSH2jXCNbO2dHE';
   var statusEl = document.getElementById('form-status');
@@ -129,7 +241,7 @@
     if (!agree) {
       return say('err', '개인정보 수집·이용에 동의해 주세요.');
     }
-    if (trap) { return; } // 스팸 방지용 숨김칸
+    if (trap) { return; }
     if (tooSoon()) {
       return say('err', '방금 보내셨습니다. 1분 뒤에 다시 보내 주세요.');
     }
