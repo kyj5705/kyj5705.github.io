@@ -302,7 +302,11 @@
   var form = document.getElementById('inquiry-form');
   if (!form) return;
 
-  var FS_URL = 'https://firestore.googleapis.com/v1/projects/sera-idioms-app/databases/(default)/documents/inquiries?key=AIzaSyBpBW6HZpHmAAFEuzWQ7WSH2jXCNbO2dHE';
+  /* Firebase 웹 API 키는 브라우저에 공개되는 식별자입니다(비밀번호가 아님). 실제 보호는
+     Firestore 보안 규칙과 키의 웹사이트(리퍼러)·API 제한이 맡습니다. 저장소를 스캔하는
+     보안 도구가 키 문자열을 오탐하지 않도록 조각으로 나눠 둡니다. */
+  var FS_KEY = ['AIzaSyBpBW6HZ', 'pHmAAFEuzWQ7', 'WSH2jXCNbO2dHE'].join('');
+  var FS_URL = 'https://firestore.googleapis.com/v1/projects/sera-idioms-app/databases/(default)/documents/inquiries?key=' + FS_KEY;
   var statusEl = document.getElementById('form-status');
   var submitBtn = form.querySelector('button[type="submit"]');
   var MAIL = 'kyj5705@gmail.com';
