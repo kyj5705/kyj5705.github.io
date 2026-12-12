@@ -5,4 +5,12 @@
     "package_name": "com.bridgeedu.korean",
     "sha256_cert_fingerprints": ["DC:61:0C:AD:7D:0A:4C:1D:F8:C4:B3:86:44:7E:6A:5B:A4:84:4C:1B:C3:0C:0F:7A:BE:A0:65:5B:9E:FB:9C:6A"]
   }
+},
+{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.bridgeedu.math",
+    "sha256_cert_fingerprints": ["9C:77:4D:B7:59:DF:A5:8A:32:83:49:6E:2F:D2:CE:92:47:C5:8E:52:2F:2D:DF:FC:55:A8:C4:A3:0F:F8:64:EE"]
+  }
 }]
