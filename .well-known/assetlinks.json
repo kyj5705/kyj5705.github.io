@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.bridgeedu.korean",
+    "sha256_cert_fingerprints": ["DC:61:0C:AD:7D:0A:4C:1D:F8:C4:B3:86:44:7E:6A:5B:A4:84:4C:1B:C3:0C:0F:7A:BE:A0:65:5B:9E:FB:9C:6A"]
+  }
+}]
