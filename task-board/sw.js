@@ -1,5 +1,5 @@
 /* 세라 작업 보드 - 오프라인에서도 열리도록 최신본을 우선 불러오고, 네트워크가 없으면 캐시를 씁니다. */
-var CACHE_NAME = 'sera-task-board-v1';
+var CACHE_NAME = 'sera-task-board-v2';
 var CORE_ASSETS = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
 
 self.addEventListener('install', function (event) {

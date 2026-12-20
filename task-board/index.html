@@ -1000,14 +1000,28 @@
           id: 'webapps-portal',
           cat: 'book',
           pic: 'laptop-store',
-          title: '독자 웹앱 11종 & 홈페이지',
+          title: '독자 웹앱 11종 (세라북스)',
           badge: '운영 중',
           badgeType: 'active',
           summary: '고사성어 상·하 인증 유지 · 나머지 10종 개방 완료',
-          detail: '세라북스 홈페이지와 독자 웹앱 11종 유지·보수 및 고사성어 주문번호 승인을 처리합니다.',
+          detail: '세라북스 독자 웹앱 11종(kyj5705.github.io/sera-books/) 유지·보수 및 고사성어 주문번호 승인을 처리합니다.',
           prompts: [
             { text: '독자 웹앱 고사성어 주문번호 인증 대기 건이 있는지 확인해 줘', primary: true },
-            { text: '세라북스 홈페이지나 독자 웹앱 수정할 사항 점검해 줘', primary: false }
+            { text: '독자 웹앱 11종 수정할 사항이나 링크 연동 점검해 줘', primary: false }
+          ]
+        },
+        {
+          id: 'official-homepage',
+          cat: 'book',
+          pic: 'laptop-store',
+          title: '백송 김용조 공식 홈페이지',
+          badge: '최신화 대기',
+          badgeType: 'wait',
+          summary: 'kyj5705.github.io 오픈 완료 · 12/8 이후 추가 내용 반영 필요',
+          detail: '5대 메뉴·Firestore 문의 폼이 배포되어 있습니다. 웹앱 11종·브릿지 6과목 문구 최신화, 교보 신규 링크 반영, 테스트 문의 4건 정리가 남아 있습니다.',
+          prompts: [
+            { text: '공식 홈페이지(kyj5705.github.io)를 오늘 기준 웹앱 11종·브릿지 6과목·교보 링크로 최신화해 줘', primary: true },
+            { text: '홈페이지 Firestore 테스트 문의(inquiries) 4건 정리하고 상태 확인해 줘', primary: false }
           ]
         },
         {
