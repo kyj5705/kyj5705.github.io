@@ -10,8 +10,8 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 |---|---|---|
 | 소개 | 대표 소개·비전 `#/about` · 45년 연혁 `#/about/timeline` · AI 스튜디오·강의 `#/about/studio` | `#/about` |
 | 사업 소개 | 프랜차이즈 쇼츠 제작 `#/business/shorts` · 출판·브릿지 에듀 `#/business/edu` · 1인 1계정 웹앱 시스템 `#/business/webapp` | `#/business` |
-| 도서와 웹앱 | 세라북스 전자책 `#/books/ebooks` · 브릿지 에듀 교재 `#/books/edu` · 독자 학습 웹앱 8종 `#/books/apps` | `#/books` |
-| 미디어 | 유튜브 3채널 `#/media/youtube` · Dalkongi 음원 `#/media/music` · 섬노래 큐레이션 `#/media/curation` | `#/media` |
+| 도서와 웹앱 | 세라북스 전자책 `#/books/ebooks` · 브릿지 에듀 교재 6과목 `#/books/edu` · 독자 학습 웹앱 11종 `#/books/apps` | `#/books` |
+| 미디어 | 유튜브 4채널 `#/media/youtube` · Dalkongi 음원 `#/media/music` · 섬노래 큐레이션 `#/media/curation` | `#/media` |
 | 문의하기 | 강연·쇼츠·출판 문의 `#/contact/form` · 디지털 명함·QR `#/contact/card` | `#/contact` |
 
 - 홈(`#/home`)은 히어로(슬로건·CTA 2개·白松 인장) → 5대 메뉴 바로가기 카드 → 4대 지표 바뿐인 짧은 화면입니다(푸터 포함 1.5화면 이내).
@@ -25,6 +25,7 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 | `assets/css/style.css` | 디자인 시스템(밝은/어두운 테마, 반응형) |
 | `assets/js/app.js` | 해시 라우팅, GNB 드롭다운·모바일 아코디언, 테마, 카탈로그 필터, 문의 폼 전송 |
 | `assets/covers/*.jpg` | 유페이퍼 전자책 표지 12종(600×856) |
+| `assets/yt/*.jpg` | 추천 유튜브 채널 대표 영상 썸네일(1280×720): `dalkongi_pickle_main.jpg`(@Dalkongi-ai 피클 본편)·`island_ep116.jpg`(@섬노래 팔미도 편) |
 | `assets/qr-site.png` | 이 사이트 주소 QR(528×528) |
 | `assets/og.png` | 공유 미리보기 이미지(1200×630) |
 | `assets/favicon.svg`·`apple-touch-icon.png` | 아이콘 |
@@ -38,7 +39,7 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 
 ## 독자 웹앱
 
-책과 짝을 이루는 앱은 별도 저장소 `kyj5705/sera-books`에서 `/idioms/`·`/popsong/`·`/islands/`·`/billiards/`·`/science/`·`/social/`·`/history/`로 배포됩니다. 이 저장소는 그 앱들을 링크만 합니다.
+책과 짝을 이루는 앱은 별도 저장소 `kyj5705/sera-books`에서 `/idioms/`·`/popsong/`·`/islands/`·`/billiards/`·`/science/`·`/social/`·`/history/`·`/korean/`·`/english/`·`/math/`·`/prompt/` 11종으로 배포됩니다. 이 저장소는 그 앱들을 링크만 합니다.
 
 ## 갱신 방법
 
