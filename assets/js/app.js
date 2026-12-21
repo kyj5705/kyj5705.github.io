@@ -143,7 +143,9 @@
     'business/edu': '출판·브릿지 에듀 — 백송 김용조',
     'business/webapp': '1인 1계정 웹앱 시스템 — 백송 김용조',
     books: '도서와 웹앱 — 백송 김용조',
+    'books/catalog': '도서 카탈로그 (전자책·종이책) — 백송 김용조',
     'books/ebooks': '세라북스 전자책 — 백송 김용조',
+    'books/paper': '종이책 (교보문고 퍼플·부크크) — 백송 김용조',
     'books/edu': '브릿지 에듀 교재 — 백송 김용조',
     'books/apps': '독자 학습 웹앱 11종 — 백송 김용조',
     media: '미디어 — 백송 김용조',
@@ -158,7 +160,7 @@
   var SUBS = {
     about: { profile: 'profile', timeline: 'about-timeline', studio: 'about-studio', capability: 'about-studio' },
     business: { shorts: 'biz-shorts', edu: 'biz-edu', webapp: 'biz-apps', apps: 'biz-apps' },
-    books: { ebooks: 'books-ebooks', edu: 'books-edu', apps: 'books-apps' },
+    books: { ebooks: 'books-ebooks', paper: 'books-paper', edu: 'books-edu', apps: 'books-apps' },
     media: { youtube: 'media-channels', music: 'media-music', curation: 'media-playlist', channels: 'media-channels', playlist: 'media-playlist' },
     contact: { form: 'contact-form', card: 'card' }
   };
@@ -172,7 +174,7 @@
     top: 'home', main: 'home', home: 'home',
     about: 'about', timeline: 'about/timeline', studio: 'about/studio', capability: 'about/studio',
     business: 'business', shorts: 'business/shorts', webapp: 'business/webapp',
-    books: 'books', ebooks: 'books/ebooks', edu: 'books/edu', apps: 'books/apps',
+    books: 'books', catalog: 'books/catalog', ebooks: 'books/ebooks', paper: 'books/paper', edu: 'books/edu', apps: 'books/apps',
     media: 'media', music: 'media/music', youtube: 'media/youtube',
     channels: 'media/youtube', playlist: 'media/curation', curation: 'media/curation',
     contact: 'contact', card: 'contact/card', form: 'contact/form'

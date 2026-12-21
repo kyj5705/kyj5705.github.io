@@ -10,7 +10,7 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 |---|---|---|
 | 소개 | 대표 소개·비전 `#/about` · 45년 연혁 `#/about/timeline` · AI 스튜디오·강의 `#/about/studio` | `#/about` |
 | 사업 소개 | 프랜차이즈 쇼츠 제작 `#/business/shorts` · 출판·브릿지 에듀 `#/business/edu` · 1인 1계정 웹앱 시스템 `#/business/webapp` | `#/business` |
-| 도서와 웹앱 | 세라북스 전자책 `#/books/ebooks` · 브릿지 에듀 교재 6과목 `#/books/edu` · 독자 학습 웹앱 11종 `#/books/apps` | `#/books` |
+| 도서와 웹앱 | 도서 카탈로그 `#/books/catalog` · 세라북스 전자책 `#/books/ebooks` · 종이책(교보문고 퍼플·부크크) `#/books/paper` · 브릿지 에듀 교재 6과목 `#/books/edu` · 독자 학습 웹앱 11종 `#/books/apps` | `#/books` |
 | 미디어 | 유튜브 4채널 `#/media/youtube` · Dalkongi 음원 `#/media/music` · 섬노래 큐레이션 `#/media/curation` | `#/media` |
 | 문의하기 | 강연·쇼츠·출판 문의 `#/contact/form` · 디지털 명함·QR `#/contact/card` | `#/contact` |
 
@@ -24,7 +24,7 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 | `index.html` | 5개 대메뉴와 6개 화면(뷰) 전체 |
 | `assets/css/style.css` | 디자인 시스템(밝은/어두운 테마, 반응형) |
 | `assets/js/app.js` | 해시 라우팅, GNB 드롭다운·모바일 아코디언, 테마, 카탈로그 필터, 문의 폼 전송 |
-| `assets/covers/*.jpg` | 유페이퍼 전자책 표지 12종(600×856) |
+| `assets/covers/*.jpg` | 유페이퍼 전자책 표지(600×856)와 부크크 238쪽 증보판 『그림과 QR로 끝내는 3쿠션 시스템』 새 표지 `3cushion_238.jpg` |
 | `assets/yt/*.jpg` | 추천 유튜브 채널 대표 영상 썸네일(1280×720): `dalkongi_pickle_main.jpg`(@Dalkongi-ai 피클 본편)·`island_ep116.jpg`(@섬노래 팔미도 편) |
 | `assets/qr-site.png` | 이 사이트 주소 QR(528×528) |
 | `assets/og.png` | 공유 미리보기 이미지(1200×630) |
@@ -44,7 +44,7 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 ## 갱신 방법
 
 1. 파일을 고치고 `main`에 커밋·푸시하면 1~2분 안에 반영됩니다.
-2. 책을 새로 내면 `assets/covers/{유페이퍼번호}.jpg`를 추가하고 `index.html`의 `#ebook-grid`에 카드를 한 개 더 넣습니다.
+2. 책을 새로 내면 `assets/covers/{유페이퍼번호}.jpg`를 추가하고 `index.html`의 `#ebook-grid`(전자책) 또는 `#books-paper`(종이책 — 교보문고 퍼플 POD·부크크 POD)에 카드를 넣습니다. 종이책은 판매처별 판형·쪽수·특징·가격·구매 링크를 따로 적고, 심사 중인 책은 `출간 심사 중`으로 표기합니다.
 3. 표지·가격은 판매처(유페이퍼)에서 확인한 값만 적습니다.
 4. 새 화면을 늘리려면 `index.html`에 `data-view="이름"` 블록을 넣고 `assets/js/app.js`의 `VIEWS`·`TITLES`·`SUBS`에 등록합니다.
 
