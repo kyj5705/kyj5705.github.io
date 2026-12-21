@@ -138,7 +138,7 @@
     about: '소개 — 백송 김용조',
     'about/timeline': '45년 연혁 — 백송 김용조',
     'about/studio': 'AI 스튜디오·강의 — 백송 김용조',
-    business: '사업 소개 — 백송 김용조',
+    business: '주요 활동 — 백송 김용조',
     'business/shorts': '프랜차이즈 쇼츠 제작 — 백송 김용조',
     'business/edu': '출판·브릿지 에듀 — 백송 김용조',
     'business/webapp': '1인 1계정 웹앱 시스템 — 백송 김용조',
@@ -152,6 +152,7 @@
     'media/youtube': '유튜브 4채널 — 백송 김용조',
     'media/music': 'Dalkongi 음원 — 백송 김용조',
     'media/curation': '섬노래 큐레이션 — 백송 김용조',
+    'media/blog': '블로그 — 백송 김용조',
     contact: '문의하기 — 백송 김용조',
     'contact/form': '강연·쇼츠·출판 문의 — 백송 김용조',
     'contact/card': '디지털 명함·QR — 백송 김용조'
@@ -161,7 +162,7 @@
     about: { profile: 'profile', timeline: 'about-timeline', studio: 'about-studio', capability: 'about-studio' },
     business: { shorts: 'biz-shorts', edu: 'biz-edu', webapp: 'biz-apps', apps: 'biz-apps' },
     books: { ebooks: 'books-ebooks', paper: 'books-paper', edu: 'books-edu', apps: 'books-apps' },
-    media: { youtube: 'media-channels', music: 'media-music', curation: 'media-playlist', channels: 'media-channels', playlist: 'media-playlist' },
+    media: { youtube: 'media-channels', music: 'media-music', curation: 'media-playlist', channels: 'media-channels', playlist: 'media-playlist', blog: 'media-blog' },
     contact: { form: 'contact-form', card: 'card' }
   };
   /* 예전 주소·앵커도 새 주소로 연결한다 */
@@ -176,7 +177,7 @@
     business: 'business', shorts: 'business/shorts', webapp: 'business/webapp',
     books: 'books', catalog: 'books/catalog', ebooks: 'books/ebooks', paper: 'books/paper', edu: 'books/edu', apps: 'books/apps',
     media: 'media', music: 'media/music', youtube: 'media/youtube',
-    channels: 'media/youtube', playlist: 'media/curation', curation: 'media/curation',
+    channels: 'media/youtube', playlist: 'media/curation', curation: 'media/curation', blog: 'media/blog',
     contact: 'contact', card: 'contact/card', form: 'contact/form'
   };
 
@@ -254,7 +255,7 @@
   window.addEventListener('hashchange', function () { route(false); });
   route(true);
 
-  /* 사업안내의 '쇼츠 상담 신청' → 문의 화면에서 분류를 미리 고른다 */
+  /* 주요 활동 화면의 '쇼츠 상담 신청' → 문의 화면에서 분류를 미리 고른다 */
   Array.prototype.forEach.call(document.querySelectorAll('[data-preset-kind]'), function (el) {
     el.addEventListener('click', function () {
       var k = el.getAttribute('data-preset-kind');

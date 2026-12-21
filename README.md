@@ -4,15 +4,25 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 
 ## 구성 (상단 5개 대메뉴 + 서브 메뉴 · 해시 라우팅)
 
-상단 GNB는 **소개 · 사업 소개 · 도서와 웹앱 · 미디어 · 문의하기** 5개입니다. 데스크톱에서는 대메뉴를 클릭(또는 마우스를 올리면) 서브 메뉴 패널이 열리고, 모바일 햄버거 메뉴에서는 대메뉴를 누르면 아코디언으로 펼쳐집니다.
+상단 GNB는 **소개 · 주요 활동 · 도서와 웹앱 · 미디어 · 문의하기** 5개입니다. 데스크톱에서는 대메뉴를 클릭(또는 마우스를 올리면) 서브 메뉴 패널이 열리고, 모바일 햄버거 메뉴에서는 대메뉴를 누르면 아코디언으로 펼쳐집니다.
 
 | 대메뉴 | 서브 메뉴(주소) | 대표 화면 |
 |---|---|---|
 | 소개 | 대표 소개·비전 `#/about` · 45년 연혁 `#/about/timeline` · AI 스튜디오·강의 `#/about/studio` | `#/about` |
-| 사업 소개 | 프랜차이즈 쇼츠 제작 `#/business/shorts` · 출판·브릿지 에듀 `#/business/edu` · 1인 1계정 웹앱 시스템 `#/business/webapp` | `#/business` |
+| 주요 활동 | 프랜차이즈 쇼츠 제작 `#/business/shorts` · 출판·브릿지 에듀 `#/business/edu` · 1인 1계정 웹앱 시스템 `#/business/webapp` | `#/business` |
 | 도서와 웹앱 | 도서 카탈로그 `#/books/catalog` · 세라북스 전자책 `#/books/ebooks` · 종이책(교보문고 퍼플·부크크) `#/books/paper` · 브릿지 에듀 교재 6과목 `#/books/edu` · 독자 학습 웹앱 11종 `#/books/apps` | `#/books` |
-| 미디어 | 유튜브 4채널 `#/media/youtube` · Dalkongi 음원 `#/media/music` · 섬노래 큐레이션 `#/media/curation` | `#/media` |
+| 미디어 | 유튜브 4채널 `#/media/youtube` · Dalkongi 음원 `#/media/music` · 섬노래 큐레이션 `#/media/curation` · 블로그 `#/media/blog` | `#/media` |
 | 문의하기 | 강연·쇼츠·출판 문의 `#/contact/form` · 디지털 명함·QR `#/contact/card` | `#/contact` |
+
+### 블로그 5곳 (`#/media/blog`)
+
+| 플랫폼 | 이름 | 주소 |
+|---|---|---|
+| 네이버 블로그 | 오늘의 생성형 AI 추천 | https://blog.naver.com/pch5705 |
+| 구글 Blogger | 세라야 | https://magictalktalk.blogspot.com |
+| 티스토리 | 시니어와 초보자를 위한 AI | https://seraai.tistory.com |
+| 티스토리 | 마음을 울리는 감성 음악 추천 | https://magictalktalk.tistory.com |
+| 티스토리 | 시니어의 건강한 삶 | https://helth-life.tistory.com |
 
 - 홈(`#/home`)은 히어로(슬로건·CTA 2개·白松 인장) → 5대 메뉴 바로가기 카드 → 4대 지표 바뿐인 짧은 화면입니다(푸터 포함 1.5화면 이내).
 - 예전 주소는 새 주소로 자동 연결됩니다: `#/business/apps`→`#/business/webapp`, `#/about/capability`→`#/about/studio`, `#/media/channels`→`#/media/youtube`, `#/media/playlist`→`#/media/curation`. 예전 앵커(`#books`, `#apps`, `#music`, `#shorts`, `#studio`, `#card`, `#about`, `#contact`)도 그대로 동작합니다.
@@ -26,7 +36,8 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 | `assets/js/app.js` | 해시 라우팅, GNB 드롭다운·모바일 아코디언, 테마, 카탈로그 필터, 문의 폼 전송 |
 | `assets/covers/*.jpg` | 유페이퍼 전자책 표지(600×856)와 부크크 238쪽 증보판 『그림과 QR로 끝내는 3쿠션 시스템』 새 표지 `3cushion_238.jpg` |
 | `assets/yt/*.jpg` | 추천 유튜브 채널 대표 영상 썸네일(1280×720): `dalkongi_pickle_main.jpg`(@Dalkongi-ai 피클 본편)·`island_ep116.jpg`(@섬노래 팔미도 편) |
-| `assets/qr-site.png` | 이 사이트 주소 QR(528×528) |
+| `assets/qr-homepage.png`·`assets/qr-homepage.svg` | 홈페이지 공유 QR(`https://kyj5705.github.io/`, 1184×1184 PNG · 벡터 SVG) |
+| `assets/qr-site.png` | 예전 QR 이미지(528×528, 호환용으로 남겨 둠) |
 | `assets/og.png` | 공유 미리보기 이미지(1200×630) |
 | `assets/favicon.svg`·`apple-touch-icon.png` | 아이콘 |
 
