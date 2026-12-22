@@ -865,6 +865,33 @@ section { padding: clamp(48px, 6.4vw, 84px) 0; }
 .yt-feature .link-row { margin-top: 2px; }
 .btn-sm { padding: 8px 15px; font-size: .84rem; }
 .yt-feature .yt-actions .link-more { padding: 8px 15px; font-size: .84rem; line-height: 1.75; }
+
+/* ── 홈 대표 웹앱 피처 카드 (대한민국 섬 여행 지도) ── */
+.home-map-feature { padding: clamp(6px, 1.2vw, 14px) 0 clamp(36px, 4.4vw, 56px); }
+.home-map-feature .sec-head { margin-bottom: 18px; }
+.map-feature {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  overflow: hidden; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.map-feature .mf-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #241638; }
+.map-feature .mf-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.map-feature .mf-thumb:hover img { transform: scale(1.03); }
+.map-feature .mf-body { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 26px 30px 28px; min-width: 0; }
+.map-feature .mf-tag { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .14em; color: var(--brand); }
+.map-feature h3 { margin: 0; font-size: clamp(1.34rem, 2vw, 1.62rem); }
+.map-feature h3 .handle { display: inline-block; margin-left: 6px; font-family: var(--sans); font-size: .76rem; font-weight: 500; color: var(--accent); letter-spacing: 0; }
+.map-feature .mf-desc { margin: 0; font-size: .92rem; color: var(--muted); line-height: 1.68; }
+.map-feature .mf-point { margin: 2px 0 0; font-size: .84rem; color: var(--ink-soft); line-height: 1.55; }
+.map-feature .mf-point span {
+  display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 4px;
+  font-size: .72rem; font-weight: 700; background: var(--brand-soft); color: var(--brand);
+}
+.map-feature .mf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+@media (max-width: 860px) {
+  .map-feature { grid-template-columns: 1fr; }
+  .map-feature .mf-body { justify-content: flex-start; padding: 20px 22px 22px; }
+}
 .sub-h { font-size: 1.1rem; margin: 30px 0 14px; }
 
 .music-side { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -1083,6 +1110,10 @@ section { padding: clamp(48px, 6.4vw, 84px) 0; }
   .yt-feature .yt-actions { flex-wrap: nowrap; gap: 6px; }
   .yt-feature .yt-actions .btn { padding: 8px 10px; font-size: .78rem; white-space: nowrap; }
   .yt-feature .yt-actions .link-more { padding: 8px 10px; font-size: .78rem; white-space: nowrap; }
+
+  /* 대표 웹앱 피처 카드 버튼 2개: 한 줄 */
+  .map-feature .mf-actions { flex-wrap: nowrap; gap: 6px; }
+  .map-feature .mf-actions .btn { padding: 8px 10px; font-size: .78rem; white-space: nowrap; }
 
   /* 종이책 대표 카드 버튼 2개: 한 줄 */
   .paper-feature .pf-actions { flex-wrap: nowrap; gap: 6px; }

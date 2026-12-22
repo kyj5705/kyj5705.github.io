@@ -24,7 +24,7 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 | 티스토리 | 마음을 울리는 감성 음악 추천 | https://magictalktalk.tistory.com |
 | 티스토리 | 시니어의 건강한 삶 | https://helth-life.tistory.com |
 
-- 홈(`#/home`)은 히어로(슬로건·CTA 2개·白松 인장) → 5대 메뉴 바로가기 카드 → 4대 지표 바뿐인 짧은 화면입니다(푸터 포함 1.5화면 이내).
+- 홈(`#/home`)은 히어로 → 5대 메뉴 바로가기 카드 → 유튜브 추천 채널 두 카드(달콩이·섬노래) → 대표 웹앱 피처 카드(대한민국 섬 여행 지도) → 4대 지표 바로 이어집니다.
 - 예전 주소는 새 주소로 자동 연결됩니다: `#/business/apps`→`#/business/webapp`, `#/about/capability`→`#/about/studio`, `#/media/channels`→`#/media/youtube`, `#/media/playlist`→`#/media/curation`. 예전 앵커(`#books`, `#apps`, `#music`, `#shorts`, `#studio`, `#card`, `#about`, `#contact`)도 그대로 동작합니다.
 
 ## 파일
@@ -36,6 +36,7 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 | `assets/js/app.js` | 해시 라우팅, GNB 드롭다운·모바일 아코디언, 테마, 카탈로그 필터, 문의 폼 전송 |
 | `assets/covers/*.jpg` | 유페이퍼 전자책 표지(600×856)와 부크크 238쪽 증보판 『그림과 QR로 끝내는 3쿠션 시스템』 새 표지 `3cushion_238.jpg` |
 | `assets/yt/*.jpg` | 추천 유튜브 채널 대표 영상 썸네일(1280×720): `dalkongi_pickle_main.jpg`(@Dalkongi-ai 피클 본편)·`island_ep116.jpg`(@섬노래 팔미도 편) |
+| `assets/island-map-feature.jpg` | 홈 '대표 웹앱' 피처 카드용 16:9 대표 이미지(1280×720): 대한민국 섬 여행 지도 |
 | `assets/qr-homepage.png`·`assets/qr-homepage.svg` | 홈페이지 공유 QR(`https://kyj5705.github.io/`, 1184×1184 PNG · 벡터 SVG) |
 | `assets/qr-site.png` | 예전 QR 이미지(528×528, 호환용으로 남겨 둠) |
 | `assets/og.png` | 공유 미리보기 이미지(1200×630) |
