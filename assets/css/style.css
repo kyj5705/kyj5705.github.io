@@ -732,6 +732,7 @@ section { padding: clamp(48px, 6.4vw, 84px) 0; }
 .tag.accent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: var(--accent-soft); }
 .status { display: inline-block; font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; line-height: 1.5; }
 .status.review { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.status.sale { background: var(--brand-soft); color: var(--brand); border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); }
 
 .paper-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
 .paper-book {
