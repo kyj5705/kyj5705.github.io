@@ -1025,6 +1025,20 @@
           ]
         },
         {
+          id: 'blog-auto-publish',
+          cat: 'routine',
+          pic: 'pinned-notes',
+          title: '음악·달콩이 블로그 자동 작성·예약',
+          badge: '매일 14:00',
+          badgeType: 'auto',
+          summary: '매일 오후 2시 자동 점검 · 음악 블로그(magictalktalk.tistory.com, 10시) & AI 도구 블로그(seraai.tistory.com, 11시) 하루 1편씩 예약 발행',
+          detail: '새로 공개된 @매직톡톡·Lune Lounge·@Dalkongi-ai 영상을 확인해 기존 글 스타일로 원고를 작성하고, 음악 블로그 10:00 · AI 도구 블로그 11:00에 하루 한 편씩 올라가도록 티스토리 예약 발행을 등록합니다.',
+          prompts: [
+            { text: '음악·AI 도구 블로그의 예약 발행 현황과 다음 대기 원고를 점검해 주세요.', primary: true },
+            { text: '새로 올라온 음악·달콩이 영상을 확인해서 블로그 글 작성 및 예약 발행을 바로 진행해 주세요.', primary: false }
+          ]
+        },
+        {
           id: 'pub-routine',
           cat: 'routine',
           pic: 'books-headphones',
