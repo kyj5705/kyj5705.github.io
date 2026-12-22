@@ -10,7 +10,7 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 |---|---|---|
 | 소개 | 대표 소개·비전 `#/about` · 45년 연혁 `#/about/timeline` · AI 스튜디오·강의 `#/about/studio` | `#/about` |
 | 주요 활동 | 프랜차이즈 쇼츠 제작 `#/business/shorts` · 출판·브릿지 에듀 `#/business/edu` · 1인 1계정 웹앱 시스템 `#/business/webapp` | `#/business` |
-| 도서와 웹앱 | 도서 카탈로그 `#/books/catalog` · 세라북스 전자책 `#/books/ebooks` · 종이책(교보문고 퍼플·부크크) `#/books/paper` · 브릿지 에듀 교재 6과목 `#/books/edu` · 독자 학습 웹앱 11종 `#/books/apps` | `#/books` |
+| 도서와 웹앱 | 도서 카탈로그 `#/books/catalog` · 세라북스 전자책 `#/books/ebooks` · 종이책(교보문고 퍼플·부크크) `#/books/paper` · 브릿지 에듀 교재 6과목 `#/books/edu` · 독자 웹앱 12종 `#/books/apps` | `#/books` |
 | 미디어 | 유튜브 4채널 `#/media/youtube` · Dalkongi 음원 `#/media/music` · 섬노래 큐레이션 `#/media/curation` · 블로그 `#/media/blog` | `#/media` |
 | 문의하기 | 강연·쇼츠·출판 문의 `#/contact/form` · 디지털 명함·QR `#/contact/card` | `#/contact` |
 
@@ -51,6 +51,8 @@ https://kyj5705.github.io/ — 김용조(白松)의 출판·교육·미디어 �
 ## 독자 웹앱
 
 책과 짝을 이루는 앱은 별도 저장소 `kyj5705/sera-books`에서 `/idioms/`·`/popsong/`·`/islands/`·`/billiards/`·`/science/`·`/social/`·`/history/`·`/korean/`·`/english/`·`/math/`·`/prompt/` 11종으로 배포됩니다. 이 저장소는 그 앱들을 링크만 합니다.
+
+여기에 더해, 120개 섬을 지도 위에서 찾아보는 **대한민국 섬 여행 지도** 앱(`https://korean-island-1350.ai.studio`, Google AI Studio 제작)을 12번째 카드로 링크합니다. 『대한민국 아름다운 섬 120』 상·하권과 @섬노래 120편의 섬을 지도·권역별 탭·이름 검색으로 다루며, 로그인 없이 무료입니다.
 
 ## 갱신 방법
 

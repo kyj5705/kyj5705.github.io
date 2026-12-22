@@ -147,7 +147,7 @@
     'books/ebooks': '세라북스 전자책 — 백송 김용조',
     'books/paper': '종이책 (교보문고 퍼플·부크크) — 백송 김용조',
     'books/edu': '브릿지 에듀 교재 — 백송 김용조',
-    'books/apps': '독자 학습 웹앱 11종 — 백송 김용조',
+    'books/apps': '독자 웹앱 12종 — 백송 김용조',
     media: '미디어 — 백송 김용조',
     'media/youtube': '유튜브 4채널 — 백송 김용조',
     'media/music': 'Dalkongi 음원 — 백송 김용조',
